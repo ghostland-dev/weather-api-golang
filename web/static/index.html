@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather API demo</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    form { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+    input { flex: 1; padding: .5rem; font: inherit; }
+    button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #8884; }
+    .error { color: #c0392b; }
+    code { font-size: .9em; }
+  </style>
+</head>
+<body>
+  <h1>Weather API demo</h1>
+  <p>Calls <code>/api/v1/weather/current</code> and <code>/api/v1/weather/forecast</code> on this server.</p>
+  <form id="f">
+    <input id="city" name="city" value="Paris" aria-label="City" required>
+    <button type="submit">Get weather</button>
+  </form>
+  <div id="out" aria-live="polite"></div>
+  <script>
+    const out = document.getElementById('out');
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function load(city) {
+      out.textContent = 'Loading…';
+      try {
+        const q = encodeURIComponent(city);
+        const [cur, fc] = await Promise.all([
+          fetch(`/api/v1/weather/current?city=${q}`).then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error(j.error); return j; }),
+          fetch(`/api/v1/weather/forecast?city=${q}&days=5`).then((r) => r.json()),
+        ]);
+        const rows = (fc.days || []).map((d) => `<tr><td>${esc(d.date)}</td><td>${esc(d.condition)}</td><td>${d.min_c} °C</td><td>${d.max_c} °C</td></tr>`).join('');
+        out.innerHTML = `
+          <h2>${esc(cur.location.name)}, ${esc(cur.location.country)}</h2>
+          <p><strong>${cur.temperature_c} °C</strong>, ${esc(cur.condition)}. Humidity ${cur.humidity_pct}%, wind ${cur.wind_speed_kmh} km/h.</p>
+          <h3>Next 5 days</h3>
+          <table><thead><tr><th>Date</th><th>Condition</th><th>Min</th><th>Max</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } catch (e) {
+        out.innerHTML = `<p class="error">${esc(e.message)}</p>`;
+      }
+    }
+    document.getElementById('f').addEventListener('submit', (e) => { e.preventDefault(); load(document.getElementById('city').value); });
+    load('Paris');
+  </script>
+</body>
+</html>
