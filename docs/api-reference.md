@@ -83,9 +83,9 @@ Errors use a single shape:
 | 1, 2      | Partly cloudy |
 | 3         | Overcast |
 | 45, 48    | Fog |
-| 51–57     | Drizzle |
-| 61–67     | Rain |
-| 71–77     | Snow |
-| 80–82     | Rain showers |
+| 51 to 57     | Drizzle |
+| 61 to 67     | Rain |
+| 71 to 77     | Snow |
+| 80 to 82     | Rain showers |
 | 85, 86    | Snow showers |
-| 95–99     | Thunderstorm |
+| 95 to 99     | Thunderstorm |

@@ -88,4 +88,6 @@ Released under the [MIT License](LICENSE). Weather data is provided by [Open-Met
 ## Author
 
 **Ismail Mouyahada**, Software Engineer and DevSecOps
-[GitHub](https://github.com/ghostland-dev) · [LinkedIn](https://www.linkedin.com/in/ismail-mouyahada/) · [Website](https://www.ismail-mouyahada.com)
+- [GitHub](https://github.com/ghostland-dev)
+- [LinkedIn](https://www.linkedin.com/in/ismail-mouyahada/)
+- [Website](https://www.ismail-mouyahada.com)
